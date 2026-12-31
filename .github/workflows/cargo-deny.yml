@@ -37,7 +37,7 @@ defaults:
 
 jobs:
   check:
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 10
@@ -104,7 +104,7 @@ jobs:
 
   license-manifest:
     name: dependency-licenses.csv covers every declared crate
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 10
@@ -122,7 +122,7 @@ jobs:
 
   example-policy:
     name: deny.toml governs the example workspaces
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 15
@@ -145,7 +145,7 @@ jobs:
 
   source-headers:
     name: every source file carries the SPDX header
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 5

@@ -36,7 +36,7 @@ jobs:
   # is detected. Other events (schedule, workflow_dispatch) skip the gate.
   changes:
     if: github.event_name == 'push'
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     permissions:
       contents: read
@@ -72,7 +72,7 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && (github.event_name != 'push' || needs.changes.outputs.relevant == 'true' || needs.changes.outputs.any_changed != 'true') }}
     name: cargo doc + doctests
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     # `cargo doc` compiles cuda-bindings' build-time bindgen, which needs
     # cuda.h. The devel image is CUDA 13.3.1, the same pin the toolkit
     # install used, and it has no rustup.

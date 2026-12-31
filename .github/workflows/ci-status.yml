@@ -32,7 +32,7 @@ permissions:
 jobs:
   status:
     name: combined CI status on main
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Report the newest executed main run of each pipeline

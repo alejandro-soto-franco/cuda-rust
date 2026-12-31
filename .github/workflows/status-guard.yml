@@ -26,7 +26,7 @@ defaults:
 jobs:
   error-example-status-guard:
     name: error-example status guard
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -42,7 +42,7 @@ jobs:
   # marker and needed a follow-up commit on main to stop reporting FAIL.
   example-smoketest-contract:
     name: smoketest example contract
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -57,7 +57,7 @@ jobs:
   # were both absent, 1,700 lines with no row between them.
   crate-inventory:
     name: crate inventory
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -75,7 +75,7 @@ jobs:
   # #1609 bumped the pin to 1.99.1 and left `flake.lock` behind.
   toolchain-pin-parity:
     name: toolchain pin parity
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -95,7 +95,7 @@ jobs:
   # missing when that table was written (#794).
   cli-doc-coverage:
     name: CLI command reference
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -113,7 +113,7 @@ jobs:
   # the crate and example READMEs.
   book-api-names:
     name: book device-API names
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -134,7 +134,7 @@ jobs:
   # bodies, and partial snippets with no enclosing item, never trip it.
   book-import-order:
     name: book import order
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 10
@@ -159,7 +159,7 @@ jobs:
   # in markdown and in `///` / `//!` doc comments. Git and Python, no toolchain.
   source-references:
     name: source references
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 10
     steps:
       - name: Clone repository
@@ -178,7 +178,7 @@ jobs:
   # because the page derives staleness from it.
   book-catalog-stamp:
     name: book catalog stamp
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -196,7 +196,7 @@ jobs:
   # reading as complete is what hid them.
   test-matrix-coverage:
     name: test-matrix coverage
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -216,7 +216,7 @@ jobs:
   # here.
   device-only-build:
     name: device-only kernel crate
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 10
@@ -240,7 +240,7 @@ jobs:
   # snippets, which is how some forty stale lines outlived the crate switch.
   host-api-paths:
     name: host API paths in docs and templates
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -258,7 +258,7 @@ jobs:
   # compile.
   shared-crate-pin-parity:
     name: shared host-crate pin parity
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository
@@ -274,7 +274,7 @@ jobs:
   # consumer, so the in-tree version, both manifests, and every lock must agree.
   oxide-artifacts-parity:
     name: oxide-artifacts release parity
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     steps:
       - name: Clone repository

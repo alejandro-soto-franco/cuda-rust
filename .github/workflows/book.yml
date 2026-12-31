@@ -37,7 +37,7 @@ jobs:
   # is detected. Other events (schedule, workflow_dispatch) skip the gate.
   changes:
     if: github.event_name == 'push'
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     timeout-minutes: 5
     permissions:
       contents: read
@@ -67,7 +67,7 @@ jobs:
   build:
     needs: changes
     if: ${{ !cancelled() && (github.event_name != 'push' || needs.changes.outputs.relevant == 'true' || needs.changes.outputs.any_changed != 'true') }}
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     # An umbrella page plus two Sphinx books. Bound the job so a
     # wedged install or a sphinx that never returns fails instead of burning to
     # the 6-hour default.
@@ -120,7 +120,7 @@ jobs:
     # Publishing is for main only. A pull request builds the book to prove it
     # is sound and stops there; it never touches the Pages environment or
     # holds the deployment permissions below.
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.repository != 'alejandro-soto-franco/cuda-rust' || vars.DEPLOY_PAGES == 'true')
     permissions:
       pages: write
       id-token: write

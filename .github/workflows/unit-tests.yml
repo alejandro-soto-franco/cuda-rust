@@ -18,7 +18,7 @@ defaults:
 jobs:
   rust-unit-tests:
     name: cargo test -p ${{ matrix.package }}
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 30
@@ -145,7 +145,7 @@ jobs:
   # rust image above without also handing cargo-oxide a toolkit.
   rust-unit-tests-cuda:
     name: cargo test -p ${{ matrix.test.package }}${{ matrix.cuda.suffix }}
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: ${{ matrix.cuda.image }}
       env:
@@ -213,7 +213,7 @@ jobs:
 
   rustc-codegen-cuda-unit-tests:
     name: cargo test --lib (rustc-codegen-cuda)
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 30
@@ -238,7 +238,7 @@ jobs:
 
   generated-intrinsics:
     name: generated intrinsics are current and ABI-compatible
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 30
@@ -300,7 +300,7 @@ jobs:
 
   lean-verification:
     name: Lean 4 formal verification & exporter checks (preview)
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 30

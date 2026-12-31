@@ -18,7 +18,7 @@ defaults:
 
 jobs:
   clippy:
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     # CUDA 13.3.1, the toolkit pin these jobs already used. The devel image
     # carries nvcc, cudart, and libcurand. rustup is installed in the
     # container; the image itself has no Rust.

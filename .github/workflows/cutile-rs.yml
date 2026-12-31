@@ -50,7 +50,7 @@ jobs:
   # succeed. When copy-pr-bot yields no detectable file diff, both outputs are
   # false and the jobs run anyway so the mirror push is never silently skipped.
   changes:
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     outputs:
       tile: ${{ steps.changes.outputs.tile }}
       any_changed: ${{ steps.changes.outputs.any_changed }}
@@ -86,7 +86,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu4
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu4' }}
     container:
       image: rust:1.98.0-bookworm
     timeout-minutes: 15
@@ -114,7 +114,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu16
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu16' }}
     container:
       image: ${{ matrix.lane.image }}
       env:
@@ -183,7 +183,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu16
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu16' }}
     container:
       image: nvidia/cuda:13.3.0-devel-ubuntu24.04
       env:
@@ -283,7 +283,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu16
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu16' }}
     container:
       image: nvcr.io/nvidia/cuda:13.5.0-devel-ubuntu24.04
       env:
@@ -363,7 +363,8 @@ jobs:
   gpu-tests:
     name: gpu-tests${{ matrix.cuda.suffix }}
     needs: [build, cuda-tile-translate]
-    runs-on: linux-amd64-gpu-rtxpro6000-latest-1
+    if: github.repository != 'alejandro-soto-franco/cuda-rust' || vars.CUDA_GPU_RUNNER != ''
+    runs-on: ${{ vars.CUDA_GPU_RUNNER || 'linux-amd64-gpu-rtxpro6000-latest-1' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -418,7 +419,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu16
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu16' }}
     container:
       image: nvidia/cuda:13.3.0-devel-ubuntu24.04
       env:
@@ -457,7 +458,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu16
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu16' }}
     container:
       image: nvidia/cuda:13.0.0-devel-ubuntu24.04
       env:
@@ -487,7 +488,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.tile == 'true' ||
       needs.changes.outputs.any_changed != 'true'
-    runs-on: linux-amd64-cpu16
+    runs-on: ${{ github.repository == 'alejandro-soto-franco/cuda-rust' && 'ubuntu-24.04' || 'linux-amd64-cpu16' }}
     container:
       image: nvidia/cuda:13.3.0-devel-ubuntu24.04
       # ThreadSanitizer must disable ASLR; the default container seccomp blocks
