@@ -1,3 +1,7 @@
+> `Fork` `Lean 4` · [NVIDIA/cuda-rust#1860](https://github.com/NVIDIA/cuda-rust/pull/1860)
+>
+> I worked on the Lean semantics of CUDA kernels. The linked patch checks both branches when the verifier cannot determine a condition.
+
 # CUDA Rust
 
 <p align="center">
